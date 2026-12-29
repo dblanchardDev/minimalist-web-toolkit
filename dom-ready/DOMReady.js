@@ -5,15 +5,11 @@
  */
 
 const domReady = new Promise((resolve) => {
-    const resolver = () => {
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", () => resolve(), { once: true });
+    }
+    else {
         resolve();
-    };
-
-    document.addEventListener("DOMContentLoaded", resolver, {once: true});
-
-    if (document.readyState == "complete") {
-        resolver();
-        document.removeEventListener("DOMContentLoaded", resolver, {once: true});
     }
 });
 

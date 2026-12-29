@@ -552,6 +552,7 @@ export class HTMLElementPlus extends HTMLElement {
 
     /** Initialize the element internals states, creating the reflected properties and setting initial status. */
     #initInternalStates() {
+        // TODO: Make internals available externally
         this.#internals = this.attachInternals();
 
         Object.freeze(this.internalStates);
